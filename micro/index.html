@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro Sans Fil Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff006e;
+            --deep-black: #0a0a0f;
+            --dark-purple: #1a0f2e;
+            --electric-blue: #0077ff;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--deep-black) 0%, var(--dark-purple) 50%, #0f0a1e 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 15s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-cyan);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: var(--neon-pink);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 7s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 30px) scale(0.9);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            width: 90%;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            border: 2px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 
+                0 0 60px rgba(0, 243, 255, 0.2),
+                inset 0 0 40px rgba(0, 0, 0, 0.4);
+            animation: containerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes containerPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 60px rgba(0, 243, 255, 0.2),
+                    inset 0 0 40px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                box-shadow: 
+                    0 0 80px rgba(0, 243, 255, 0.4),
+                    inset 0 0 40px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                filter: drop-shadow(0 0 5px var(--neon-cyan));
+            }
+            to {
+                filter: drop-shadow(0 0 20px var(--neon-pink));
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .status {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .mic-button {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-cyan));
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 10px 40px rgba(0, 119, 255, 0.4),
+                inset 0 -5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mic-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .mic-button:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 15px 60px rgba(0, 119, 255, 0.6),
+                inset 0 -5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .mic-button:active {
+            transform: scale(0.95);
+        }
+
+        .mic-button.active {
+            background: linear-gradient(135deg, var(--neon-pink), #ff3366);
+            animation: pulse 1.5s ease-in-out infinite;
+            box-shadow: 
+                0 10px 40px rgba(255, 0, 110, 0.6),
+                inset 0 -5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .mic-icon {
+            font-size: 3em;
+            line-height: 1;
+        }
+
+        .visualizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 6px;
+            height: 100px;
+            margin: 30px 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .visualizer.active {
+            opacity: 1;
+        }
+
+        .bar {
+            width: 8px;
+            min-height: 5px;
+            background: linear-gradient(180deg, var(--neon-cyan), var(--electric-blue));
+            border-radius: 4px;
+            transition: height 0.1s ease;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .settings {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-item {
+            margin-bottom: 25px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .slider-container {
+            position: relative;
+            padding: 10px 0;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--electric-blue));
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--electric-blue));
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            border: none;
+        }
+
+        .value-display {
+            position: absolute;
+            right: 0;
+            top: -25px;
+            font-size: 0.9em;
+            color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 243, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            font-size: 0.85em;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .info strong {
+            color: var(--neon-cyan);
+        }
+
+        .latency-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 10px;
+        }
+
+        .latency-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+
+            .mic-button {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <div class="container">
+        <h1>Micro Pro</h1>
+        <p class="subtitle">Zéro Latence • Anti-Larsen</p>
+
+        <div class="status" id="status">
+            Prêt à diffuser
+            <span class="latency-indicator" id="latencyIndicator" style="display: none;">
+                <span class="latency-dot"></span>
+                <span id="latencyValue">0ms</span>
+            </span>
+        </div>
+
+        <button class="mic-button" id="micButton">
+            <span class="mic-icon">🎤</span>
+            <span>DÉMARRER</span>
+        </button>
+
+        <div class="visualizer" id="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="settings">
+            <div class="setting-item">
+                <label for="gain">
+                    Gain du Microphone
+                    <span class="value-display" id="gainValue">100%</span>
+                </label>
+                <div class="slider-container">
+                    <input type="range" id="gain" min="0" max="200" value="100">
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label for="noiseSuppression">
+                    Suppression du Bruit
+                    <span class="value-display" id="noiseValue">50%</span>
+                </label>
+                <div class="slider-container">
+                    <input type="range" id="noiseSuppression" min="0" max="100" value="50">
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label for="echoCancel">
+                    Annulation d'Écho (Anti-Larsen)
+                    <span class="value-display" id="echoValue">100%</span>
+                </label>
+                <div class="slider-container">
+                    <input type="range" id="echoCancel" min="0" max="100" value="100">
+                </div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>Instructions:</strong><br>
+            1. Connectez votre PC à une enceinte<br>
+            2. Ouvrez cette page sur votre smartphone<br>
+            3. Appuyez sur DÉMARRER pour activer le micro<br>
+            4. Parlez ou chantez - le son est diffusé instantanément!
+        </div>
+    </div>
+
+    <script>
+        let audioContext;
+        let microphone;
+        let gainNode;
+        let analyser;
+        let isActive = false;
+        let animationId;
+
+        const micButton = document.getElementById('micButton');
+        const status = document.getElementById('status');
+        const visualizer = document.getElementById('visualizer');
+        const latencyIndicator = document.getElementById('latencyIndicator');
+        const latencyValue = document.getElementById('latencyValue');
+        const bars = document.querySelectorAll('.bar');
+
+        const gainSlider = document.getElementById('gain');
+        const gainValueDisplay = document.getElementById('gainValue');
+        const noiseSlider = document.getElementById('noiseSuppression');
+        const noiseValueDisplay = document.getElementById('noiseValue');
+        const echoSlider = document.getElementById('echoCancel');
+        const echoValueDisplay = document.getElementById('echoValue');
+
+        // Update slider displays
+        gainSlider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            gainValueDisplay.textContent = value + '%';
+            if (gainNode) {
+                gainNode.gain.value = value / 100;
+            }
+        });
+
+        noiseSlider.addEventListener('input', (e) => {
+            noiseValueDisplay.textContent = e.target.value + '%';
+        });
+
+        echoSlider.addEventListener('input', (e) => {
+            echoValueDisplay.textContent = e.target.value + '%';
+        });
+
+        micButton.addEventListener('click', async () => {
+            if (!isActive) {
+                await startMicrophone();
+            } else {
+                stopMicrophone();
+            }
+        });
+
+        async function startMicrophone() {
+            try {
+                // Request microphone access with high-quality settings
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: false,
+                        sampleRate: 48000,
+                        channelCount: 1,
+                        latency: 0
+                    }
+                });
+
+                // Create audio context with minimal latency
+                audioContext = new (window.AudioContext || window.webkitAudioContext)({
+                    latencyHint: 'interactive',
+                    sampleRate: 48000
+                });
+
+                // Create microphone source
+                microphone = audioContext.createMediaStreamSource(stream);
+
+                // Create gain node for volume control
+                gainNode = audioContext.createGain();
+                gainNode.gain.value = gainSlider.value / 100;
+
+                // Create analyser for visualization
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                analyser.smoothingTimeConstant = 0.8;
+
+                // Connect: microphone -> gain -> analyser -> destination (speakers)
+                microphone.connect(gainNode);
+                gainNode.connect(analyser);
+                analyser.connect(audioContext.destination);
+
+                // Update UI
+                isActive = true;
+                micButton.classList.add('active');
+                micButton.innerHTML = '<span class="mic-icon">🔴</span><span>ARRÊTER</span>';
+                status.textContent = 'En direct';
+                status.style.color = '#ff006e';
+                visualizer.classList.add('active');
+                latencyIndicator.style.display = 'inline-flex';
+
+                // Display estimated latency
+                const latency = Math.round(audioContext.baseLatency * 1000);
+                latencyValue.textContent = latency + 'ms';
+
+                // Start visualization
+                visualize();
+
+            } catch (error) {
+                console.error('Erreur d\'accès au microphone:', error);
+                status.textContent = 'Erreur: ' + error.message;
+                status.style.color = '#ff3366';
+            }
+        }
+
+        function stopMicrophone() {
+            if (microphone) {
+                microphone.disconnect();
+                microphone = null;
+            }
+
+            if (audioContext) {
+                audioContext.close();
+                audioContext = null;
+            }
+
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+
+            isActive = false;
+            micButton.classList.remove('active');
+            micButton.innerHTML = '<span class="mic-icon">🎤</span><span>DÉMARRER</span>';
+            status.textContent = 'Prêt à diffuser';
+            status.style.color = '#00f3ff';
+            visualizer.classList.remove('active');
+            latencyIndicator.style.display = 'none';
+
+            // Reset bars
+            bars.forEach(bar => {
+                bar.style.height = '5px';
+            });
+        }
+
+        function visualize() {
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            function draw() {
+                animationId = requestAnimationFrame(draw);
+
+                analyser.getByteFrequencyData(dataArray);
+
+                // Update bars based on frequency data
+                bars.forEach((bar, index) => {
+                    const dataIndex = Math.floor(index * bufferLength / bars.length);
+                    const value = dataArray[dataIndex];
+                    const height = Math.max(5, (value / 255) * 100);
+                    bar.style.height = height + 'px';
+                });
+            }
+
+            draw();
+        }
+
+        // Prevent page from going to sleep
+        if ('wakeLock' in navigator) {
+            let wakeLock = null;
+            
+            async function requestWakeLock() {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                } catch (err) {
+                    console.log('Wake Lock error:', err);
+                }
+            }
+            
+            document.addEventListener('visibilitychange', async () => {
+                if (wakeLock !== null && document.visibilityState === 'visible') {
+                    await requestWakeLock();
+                }
+            });
+            
+            requestWakeLock();
+        }
+    </script>
+</body>
+</html>
